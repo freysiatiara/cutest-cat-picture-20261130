@@ -55,6 +55,8 @@ def _validate_png(data: bytes) -> None:
         raise ValueError(
             "cat.png is %dx%d, over the 1024x1024 limit" % (width, height)
         )
+    if len(data) < 12 or data[-12:] != b"\x00\x00\x00\x00IEND\xaeB`\x82":
+        raise ValueError("cat.png does not end with a valid IEND chunk")
 
 
 def main() -> None:
